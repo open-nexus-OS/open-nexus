@@ -45,7 +45,11 @@ function StoryCard({
       style={{animationDelay: `${Math.min(index, 6) * 0.07}s`}}>
       {image ? (
         <div className={styles.media}>
-          <img src={image} alt="" loading={featured ? 'eager' : 'lazy'} />
+          <img
+            src={image}
+            alt={metadata.title}
+            loading={featured ? 'eager' : 'lazy'}
+          />
         </div>
       ) : (
         <div

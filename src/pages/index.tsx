@@ -12,7 +12,7 @@ const PAGE_TITLE =
 
 const PAGE_DESCRIPTION =
   'An open source operating system for RISC-V, written in Rust: the NEURON ' +
-  'capability-based microkernel, a GPU-composited desktop and a trusted base ' +
+  'capability microkernel, a GPU-composited desktop and a trusted base ' +
   'you can audit.';
 
 function StructuredData(): ReactNode {

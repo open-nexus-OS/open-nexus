@@ -1,6 +1,6 @@
 ---
 title: "RISC-V Desktop — A GUI Operating System on RISC-V"
-description: "A graphical desktop on RISC-V: GPU-composited windows over virtio-gpu and virgl, apps written in NeX and run as separate processes — what is real, what is not."
+description: "A graphical desktop on RISC-V: GPU-composited windows over virtio-gpu and virgl, apps written in NeX as separate processes — what is real, what is not."
 keywords:
   - RISC-V GUI operating system
   - RISC-V desktop OS

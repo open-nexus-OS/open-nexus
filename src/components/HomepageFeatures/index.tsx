@@ -10,6 +10,8 @@ type FeatureItem = {
   Svg?: React.ComponentType<React.ComponentProps<'svg'>>;
   /** …or a real screenshot that bleeds off the bottom edge. */
   image?: string;
+  /** Required whenever `image` is set: screenshots carry content, not decoration. */
+  imageAlt?: string;
   /**
    * Set when the mark carries its own brand colours. Inverting those in dark
    * mode would swap them for the wrong hues, so they get flattened to white.
@@ -52,6 +54,8 @@ const FeatureList: FeatureItem[] = [
   {
     title: 'Focused first deployments',
     image: '/img/tablet-light.png',
+    imageAlt:
+      'Open Nexus running on a tablet-sized device in light mode — the industrial HMI and kiosk hardware targeted first',
     accent: '#5856d6',
     description: (
       <>
@@ -62,6 +66,8 @@ const FeatureList: FeatureItem[] = [
   {
     title: 'Built for Developers',
     image: '/img/desktop-launcher.png',
+    imageAlt:
+      'The Open Nexus RISC-V desktop with the app launcher open, showing installed applications as separate processes',
     accent: '#af52de',
     description: (
       <>
@@ -81,7 +87,7 @@ const FeatureList: FeatureItem[] = [
   },
 ];
 
-function FeatureCard({ title, Svg, image, accent, branded, description, wide }: FeatureItem & { wide?: boolean }): React.JSX.Element {
+function FeatureCard({ title, Svg, image, imageAlt, accent, branded, description, wide }: FeatureItem & { wide?: boolean }): React.JSX.Element {
   const cardClasses = [styles.featureCard];
   if (wide) cardClasses.push(styles.featureCardWide);
   if (image) cardClasses.push(styles.featureCardShot);
@@ -95,7 +101,7 @@ function FeatureCard({ title, Svg, image, accent, branded, description, wide }: 
       <div className={styles.artwork}>
         {image ? (
           <div className={styles.shotFrame}>
-            <img className={styles.shot} src={image} alt="" loading="lazy" />
+            <img className={styles.shot} src={image} alt={imageAlt ?? ''} loading="lazy" />
           </div>
         ) : (
           <Svg

@@ -1,6 +1,6 @@
 ---
 sidebar_position: 2
-description: "How contributions to Open Nexus are licensed: Apache 2.0 for everything we build, why the contributor agreement exists, and what signing it means for your code."
+description: "How contributions to Open Nexus are licensed: Apache 2.0 throughout, why the contributor agreement exists, and what signing it means for your own code."
 sidebar_custom_props:
   icon: badge
   color: "#34c759"
