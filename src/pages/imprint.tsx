@@ -6,7 +6,7 @@ export default function Imprint() {
   return (
     <Layout
       title="Imprint"
-      description="Legal notice and provider information for the Open Nexus website.">
+      description="Imprint for open-nexus-os.io: provider identification, contact details and the party responsible for the content of the Open Nexus website under German law.">
       <main className={styles.legalPage}>
         <section className={styles.hero}>
           <div className={styles.heroContent}>

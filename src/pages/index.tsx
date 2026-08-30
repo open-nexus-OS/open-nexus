@@ -11,9 +11,9 @@ const PAGE_TITLE =
   'Open Nexus — Open Source RISC-V Operating System in Rust';
 
 const PAGE_DESCRIPTION =
-  'An open source operating system for RISC-V, written in Rust — the NEURON ' +
-  'capability-based microkernel, a GPU-composited desktop, and a trusted ' +
-  'computing base small enough to audit.';
+  'An open source operating system for RISC-V, written in Rust: the NEURON ' +
+  'capability-based microkernel, a GPU-composited desktop and a trusted base ' +
+  'you can audit.';
 
 function StructuredData(): ReactNode {
   const { siteConfig } = useDocusaurusContext();

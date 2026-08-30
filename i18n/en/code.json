@@ -1,0 +1,10 @@
+{
+  "theme.blog.archive.title": {
+    "message": "Blog Archive",
+    "description": "The page & hero title of the blog archive page"
+  },
+  "theme.blog.archive.description": {
+    "message": "Every post from the Open Nexus blog by year — development updates on the NEURON RISC-V microkernel, the Rust userspace and the desktop stack.",
+    "description": "The page & hero description of the blog archive page"
+  }
+}

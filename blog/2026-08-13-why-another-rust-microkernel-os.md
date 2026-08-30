@@ -2,7 +2,7 @@
 slug: "why-another-rust-microkernel-os"
 title: "Why Another Rust Microkernel OS?"
 subtitle: "Solo Developing a Rust, RISC-V only, Microkernel OS with its own UI Language."
-description: "Why Open Nexus OS exists: a capability-based Rust microkernel for RISC-V, born from embedded driver rot, built around modularity, zero-copy IPC and deny-by-default security."
+description: "Why Open Nexus exists: a capability-based Rust microkernel for RISC-V, born from embedded driver rot and built on zero-copy IPC and deny-by-default security."
 authors: [jenning]
 tags: [vision, architecture, microkernel, rust, security]
 image: /img/desktop.png

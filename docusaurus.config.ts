@@ -65,7 +65,7 @@ const config: Config = {
           showReadingTime: true,
           blogTitle: 'Blog — Building a RISC-V Operating System in Rust',
           blogDescription:
-            'Development updates from Open Nexus: the NEURON capability-based RISC-V microkernel, the Rust userspace, the GPU-composited desktop, and the milestones along the way.',
+            'Development updates from Open Nexus: the NEURON capability-based RISC-V microkernel, the Rust userspace, the GPU-composited desktop and the milestones ahead.',
           blogSidebarTitle: 'Recent posts',
           blogSidebarCount: 'ALL',
           feedOptions: {
@@ -100,7 +100,7 @@ const config: Config = {
       {
         name: 'description',
         content:
-          'Open Nexus is an open source RISC-V operating system written in Rust, built on NEURON — a capability-based microkernel with a trusted computing base small enough to audit.',
+          'Open Nexus is an open source RISC-V operating system written in Rust, built on NEURON — a capability-based microkernel with a trusted base you can audit.',
       },
       { name: 'twitter:card', content: 'summary_large_image' },
     ],

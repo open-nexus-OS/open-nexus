@@ -1,6 +1,6 @@
 ---
 title: "RISC-V Operating System in Rust"
-description: "Open Nexus is an open source RISC-V operating system written in Rust — the NEURON capability-based microkernel, a Rust userspace, and a GPU-composited desktop. Here is what runs today, and what doesn't."
+description: "Open Nexus is an open source RISC-V operating system written in Rust — the NEURON microkernel, a Rust userspace and a GPU-composited desktop. What runs today."
 keywords:
   - RISC-V operating system
   - Rust RISC-V operating system

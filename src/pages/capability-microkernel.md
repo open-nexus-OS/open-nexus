@@ -1,6 +1,6 @@
 ---
 title: "NEURON — A Capability-Based RISC-V Microkernel in Rust"
-description: "NEURON is a capability-based RISC-V microkernel written in Rust: a 14-syscall baseline ABI, deny-by-default capabilities, Sv39 with W^X enforced, and a control-plane / data-plane split the kernel never parses."
+description: "NEURON is a capability-based RISC-V microkernel in Rust: a 14-syscall baseline ABI, deny-by-default capabilities, Sv39 with W^X, and a control/data-plane split."
 keywords:
   - RISC-V microkernel
   - Rust microkernel

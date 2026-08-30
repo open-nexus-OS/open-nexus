@@ -1,72 +1,72 @@
 vision:
   label: Vision
-  description: Vision of our OS
+  description: Posts on where Open Nexus is heading — an open source operating system on RISC-V hardware, where the owner of a device decides what it may do.
 
 general:
   label: General
-  description: General Announcements
+  description: Project announcements from Open Nexus, the RISC-V operating system written in Rust — the microkernel, the userspace, and the people building it.
 
 git:
   label: Github
   permalink: https://github.com/open-nexus-OS
-  description: Link to our Repositories
+  description: The Open Nexus repositories on GitHub — microkernel, userspace services and the tooling that builds and boots the whole operating system.
 
 update:
   label: Update
-  description: Project status updates and progress reports
+  description: Status updates from Open Nexus — what shipped in the NEURON microkernel, the Rust userspace and the RISC-V desktop, and what is coming next.
 
 architecture:
   label: Architecture
-  description: System and software architecture
+  description: How the Open Nexus operating system is put together — the NEURON microkernel boundary, the userspace services in Rust, and the reasoning behind both.
 
 research:
   label: Research
-  description: Academic and technical research
+  description: Academic and technical research behind Open Nexus — capability systems, microkernel design, deterministic IPC, and the papers backing the claims.
 
 microkernel:
   label: Microkernel
-  description: Microkernel design and implementation
+  description: Microkernel design in Open Nexus — what NEURON keeps in the kernel, what it pushes into userspace, and why the trusted computing base stays small.
 
 rust:
   label: Rust
-  description: Rust programming language
+  description: Writing an operating system in Rust — memory safety in kernel code, the RISC-V toolchain, and what the language does and does not solve for an OS.
 
 determinism:
   label: Determinism
-  description: Deterministic system behavior
+  description: Deterministic behaviour in Open Nexus — bounded IPC, predictable scheduling, and building an operating system for measurable results instead of luck.
 
 security:
   label: Security
-  description: Security concepts and implementation
+  description: Security in Open Nexus — deny-by-default capabilities, W^X memory, a small trusted computing base, and isolation enforced by the RISC-V microkernel.
 
 performance:
   label: Performance
-  description: Performance analysis and optimization
+  description: Performance work on the NEURON RISC-V microkernel — IPC latency, zero-copy data paths, GPU composition, and the benchmarks behind every number.
 
 methodology:
   label: Methodology
-  description: Development methodologies
+  description: How Open Nexus is developed — specification before code, host-tested libraries, reproducible QEMU runs, and validation as part of the design process.
 
 papers:
   label: Papers
-  description: Academic papers and publications
+  description: Published papers and technical write-ups on NEURON, the capability-based RISC-V microkernel behind Open Nexus, and the methodology used to validate it.
 
 kernel:
   label: Kernel
-  description: Kernel development
+  description: Kernel development in Open Nexus — the NEURON syscall surface, capability tables, Sv39 paging and scheduling on RISC-V, all written in Rust.
 
 ipc:
   label: IPC
-  description: Inter-process communication
+  description: Inter-process communication in Open Nexus — the zero-copy, capability-checked message paths connecting userspace services on the NEURON microkernel.
 
 networking:
   label: Networking
-  description: Networking subsystem
+  description: The Open Nexus networking stack — drivers and protocol handling as userspace Rust services, outside the RISC-V microkernel's trusted computing base.
 
 storage:
   label: Storage
-  description: Storage subsystem
+  description: Storage in Open Nexus — block drivers, filesystems and data paths implemented as userspace Rust services on top of the NEURON RISC-V microkernel.
 
 tooling:
   label: Tooling
-  description: Developer tooling and infrastructure
+  description: Developer tooling for Open Nexus — the Rust RISC-V toolchain, QEMU images, build scripts and the test harness contributors run on their own machines.
