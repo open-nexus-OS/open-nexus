@@ -67,6 +67,10 @@ storage:
   label: Storage
   description: Storage in Open Nexus — block drivers, filesystems and data paths implemented as userspace Rust services on top of the NEURON RISC-V microkernel.
 
+hardware:
+  label: Hardware
+  description: Open Nexus on real RISC-V boards — measuring the vendor system, turning the numbers into gates, and writing drivers against them.
+
 tooling:
   label: Tooling
   description: Developer tooling for Open Nexus — the Rust RISC-V toolchain, QEMU images, build scripts and the test harness contributors run on their own machines.

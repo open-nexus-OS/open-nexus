@@ -8,6 +8,13 @@
   box-shadow: 0 24px 48px -28px rgba(0, 0, 0, 0.55);
 }
 
+.vertical {
+  aspect-ratio: 9 / 16;
+  max-width: 360px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
 [data-theme='dark'] .frame {
   box-shadow: 0 24px 48px -28px rgba(0, 0, 0, 0.9);
 }
