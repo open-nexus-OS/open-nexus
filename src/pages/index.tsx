@@ -103,13 +103,13 @@ function HeroSection(): ReactNode {
           <img
             className={`${styles.heroImage} ${styles.heroImageBack}`}
             src="/img/desktop-dark.png"
-            alt="The Open Nexus RISC-V desktop in dark mode: layered, blurred glass windows composited on the GPU"
+            alt="The Open Nexus RISC-V desktop in dark mode: a night landscape wallpaper, app icons, the status bar and the dock"
             loading="eager"
           />
           <img
             className={`${styles.heroImage} ${styles.heroImageFront}`}
             src="/img/desktop-light.png"
-            alt="The Open Nexus RISC-V desktop in light mode with the control center open"
+            alt="The Open Nexus RISC-V desktop in light mode: app icons for Calculator, Chat, Images, Settings and Stash, the status bar and the dock"
             loading="eager"
           />
         </div>

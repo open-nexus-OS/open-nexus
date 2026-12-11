@@ -214,8 +214,8 @@
 
   position: relative;
   width: 100%;
-  /* 1282 x 830 screenshot scaled to --card-width, plus the diagonal offset */
-  aspect-ratio: 1 / 0.725;
+  /* 1280 x 800 screenshot scaled to --card-width, plus the diagonal offset */
+  aspect-ratio: 1 / 0.7075;
 }
 
 .heroImage {
@@ -320,7 +320,7 @@
 
   .heroShowcase {
     --offset: 18%;
-    aspect-ratio: 1 / 0.7109;
+    aspect-ratio: 1 / 0.6925;
   }
 
   .heroImage {

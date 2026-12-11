@@ -55,7 +55,7 @@ const FeatureList: FeatureItem[] = [
     title: 'Focused first deployments',
     image: '/img/tablet-light.png',
     imageAlt:
-      'Open Nexus running on a tablet-sized device in light mode — the industrial HMI and kiosk hardware targeted first',
+      'Open Nexus in tablet mode: large app icons in a row, a floating dock with the app search and touch navigation buttons',
     accent: '#5856d6',
     description: (
       <>
@@ -67,7 +67,7 @@ const FeatureList: FeatureItem[] = [
     title: 'Built for Developers',
     image: '/img/desktop-launcher.png',
     imageAlt:
-      'The Open Nexus RISC-V desktop with the app launcher open, showing installed applications as separate processes',
+      'The Open Nexus RISC-V desktop with the frosted-glass app launcher open, showing installed applications as separate processes',
     accent: '#af52de',
     description: (
       <>

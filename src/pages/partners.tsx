@@ -125,7 +125,7 @@ export default function Partners() {
                       light: '/img/desktop-light.png',
                       dark: '/img/desktop-dark.png',
                     }}
-                    alt="Open Nexus running on RISC-V: layered, GPU-composited windows"
+                    alt="The Open Nexus desktop on RISC-V, composited on the GPU"
                     loading="lazy"
                   />
                 </div>
