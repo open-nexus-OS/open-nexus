@@ -1,6 +1,6 @@
 ---
 title: "RISC-V Desktop — A GUI Operating System on RISC-V"
-description: "A graphical desktop on RISC-V: GPU-composited windows over virtio-gpu and virgl, apps written in NeX as separate processes — what is real, what is not."
+description: "A graphical desktop on RISC-V: GPU-composited windows on a real board and in QEMU, apps written in NeX as separate processes — what is real, what is not."
 keywords:
   - RISC-V GUI operating system
   - RISC-V desktop OS
@@ -16,16 +16,17 @@ import VideoEmbed from '@site/src/components/VideoEmbed';
 
 Most operating systems that target RISC-V stop at a serial console. Open Nexus has a
 graphical desktop: windows you can drag, a launcher, a file manager, a settings
-panel, and an on-screen keyboard — composited on the GPU, running on
-`qemu-system-riscv64`, with no Linux underneath and no x86 anywhere in the stack.
+panel, an image viewer and an on-screen keyboard — composited on the GPU of a real
+RISC-V board and in `qemu-system-riscv64`, with no Linux underneath and no x86
+anywhere in the stack.
 
-![The Open Nexus desktop on RISC-V: wallpaper, app icons, a status bar with a live clock, and a dock](/img/20260805_ui/Desktop_light.png)
+![The Open Nexus desktop in December 2026: the app launcher over the Settings app and the calculator, with frosted glass, soft shadows and the dock](/img/202612_running/desktop-20261211.png)
 
 ## Applications are processes, not widgets
 
 The desktop shell is an app. The launcher is an app. The login greeter is an app.
-Settings, the file manager, the calculator, the chat client and the on-screen
-keyboard are all separate programs, each loaded into its own process.
+Settings, the file manager, the calculator, the chat client, the Images app and the
+on-screen keyboard are all separate programs, each loaded into its own process.
 
 They are written in **NeX**, our own interface language. Files end in `.nx`, and it
 has a compiler, a canonical binary IR, a type checker, an interpreter for host
@@ -46,8 +47,8 @@ asking for a system capability, because the packer refuses it.
 
 ## How it is drawn
 
-Rendering runs on the GPU over virtio-gpu, accelerated with virgl, with opacity,
-blur and shadow. The architecture is the one modern browser engines converged on: an
+Rendering runs on the GPU — on the board's own GPU through our own driver, and over
+virtio-gpu, accelerated with virgl, in QEMU — with opacity, blur and shadow. The architecture is the one modern browser engines converged on: an
 app describes its interface once, as a structure, and the compositor keeps that
 structure resident on the GPU as independent layers. From then on it only touches
 what actually changed.
@@ -104,7 +105,8 @@ answer.
 
 Screenshots can be staged. The walkthrough below is the system booting and being
 used on `qemu-system-riscv64` — and the full write-up of how it was built is in
-[We Taught It to Speak](/blog/we-taught-it-to-speak).
+[We Taught It to Speak](/blog/we-taught-it-to-speak). How it came to run smoothly on a
+real board is in [From "It Runs" to Running](/blog/from-it-runs-to-running).
 
 <VideoEmbed
   id="Vrf6Z1sAY5I"

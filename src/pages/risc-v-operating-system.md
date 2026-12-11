@@ -17,9 +17,10 @@ in Rust. Not a Linux distribution with Rust components bolted on, and not a port
 an existing system to a new architecture — a separate stack, written for RISC-V and
 only RISC-V, with no legacy system underneath it.
 
-It is early. Everything described here runs in QEMU, on emulated RISC-V, not yet on
-a board on your desk. That is the honest scope. But it is real code you can clone
-and boot today, not a slide deck.
+It is early-stage, not yet a daily driver. But everything described here runs on a
+real RISC-V board — eight cores, booted from eMMC, a 1080p desktop on its own GPU —
+and in QEMU for development. It is real code you can clone, boot and flash today,
+not a slide deck.
 
 ## Why RISC-V only
 
@@ -50,15 +51,25 @@ a normal team can maintain.
 ## What runs today
 
 - **The NEURON microkernel** boots with capability-based IPC, process isolation and
-  W^X memory, over a 14-syscall baseline ABI that is deny-by-default and enforced at
-  the syscall boundary.
+  W^X memory, deny-by-default and enforced at the syscall boundary. It runs on every
+  core the device tree names, without a big kernel lock, and an idle core sleeps
+  until its next event instead of ticking.
+- **Real hardware.** A RISC-V single-board computer boots it from eMMC on all eight
+  cores, drives HDMI at 1920×1080@60 and takes a USB keyboard and mouse through the
+  system's own drivers. Every commit is tested on it.
 - **Core services** run as separate userspace processes: a service manager, a policy
   engine, a bundle manager, a virtual filesystem, a keystore and a logging authority.
-- **A desktop on the GPU.** Rendering runs over virtio-gpu, accelerated with virgl,
-  with opacity, blur and shadow — driven by a full input-to-output loop on real
-  interrupts.
+- **A desktop on the GPU.** Frosted glass, shadows and animations, composited on the
+  board's own GPU through our own driver, and over virtio-gpu and virgl in QEMU —
+  driven by a full input-to-output loop on real interrupts.
+- **Memory and lifecycle.** Memory is committed on first touch; a hidden app is
+  frozen, and under pressure its memory is swapped out, sealed with a per-boot key.
+- **Networking without polling.** The network driver is its own process, sockets are
+  shared rings, and idle network services don't wake at all. Two machines find each
+  other and talk over QUIC on the device bus — so far on two QEMU machines.
 - **Applications are programs.** The shell, the launcher, the login greeter, Settings,
-  the file manager, the calculator and the on-screen keyboard are each written in
+  the file manager, the calculator, Images, Chat and the on-screen keyboard are each
+  written in
   NeX, our own interface language, compiled and run as separate processes.
 - **Text input works across scripts,** including Japanese romaji→kana→kanji, Korean
   2-set jamo composition and Chinese pinyin, with live language switching that
@@ -95,7 +106,7 @@ ship it.
 - [The RISC-V desktop](/risc-v-desktop) — the GUI, and what is real in it
 - [How we prove it](/docs/architecture/validation) — the validation harness
 - [Roadmap](/docs/intro/roadmap) — what is next
-- [Build and boot it yourself](/docs/contributing/development/setup) — in QEMU
+- [Build and boot it yourself](/docs/contributing/development/setup) — in QEMU or on the board
 
 The papers behind the architecture, each with a DOI and tied back to code, are
 listed under [research and papers](/docs/architecture/research-and-papers). When

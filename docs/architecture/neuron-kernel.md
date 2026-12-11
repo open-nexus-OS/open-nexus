@@ -2,7 +2,7 @@
 sidebar_position: 2
 title: "NEURON — A Capability-Based RISC-V Microkernel in Rust"
 sidebar_label: "NEURON Kernel"
-description: "NEURON is a minimal capability-based RISC-V microkernel in Rust: a 14-syscall surface, deny-by-default capabilities, and a small trusted computing base."
+description: "NEURON is a minimal capability-based RISC-V microkernel in Rust: a small syscall surface, no big kernel lock, deny-by-default capabilities, a small TCB."
 sidebar_custom_props:
   icon: cpu
   color: "#0071e3"
@@ -16,18 +16,20 @@ messages — and to do nothing else. No policy, no cryptography, no message pars
 lives here. The smaller this layer, the smaller the trusted computing base, and the
 more of the system we can actually reason about.
 
-## A 14-syscall surface
+## A small syscall surface
 
-The core ABI is deliberately tiny. The minimal (os-lite) syscall set is:
+The core ABI started deliberately tiny. The original minimal (os-lite) set was
+fourteen calls:
 
 ```text
 yield   nsec    send    recv    map     vmo_create   vmo_write
 spawn   cap_transfer    as_create    as_map    exit    wait    exec
 ```
 
-Later work adds IPC v1 variants, endpoint creation, MMIO mapping, and capability
-queries — but the baseline is fourteen calls. A surface this narrow is one you can
-audit.
+Later work added IPC variants, endpoint creation, MMIO mapping, capability queries,
+threads with a wait on a word, and memory pressure and swap — each call with its
+own number, and numbers are never reused. The point is not the count: a surface
+this narrow is one you can audit.
 
 ## Capabilities, deny-by-default
 
@@ -48,8 +50,11 @@ combined write-and-execute permission. **W^X** is enforced, not advised.
 
 ## Scheduling & IPC
 
-Scheduling is round-robin across four priority buckets — `Idle`, `Normal`,
-`Interactive`, `PerfBurst` — with cooperative yield in the idle loop. IPC uses a
+Scheduling runs per core, without a big kernel lock: each core has its own run
+queues, a woken thread runs where it can run soonest, an idle core sleeps until its
+next deadline or event instead of ticking, QoS classes are weights, and a guarantee
+is a time right that is handed down explicitly. Every kernel lock has a class and a
+measured budget. IPC uses a
 fixed 16-byte header (source, destination, type, flags, payload length) with inline
 payloads for small messages; bulk data moves out-of-band through shared memory
 objects (see [services & userspace](/docs/architecture/services-and-userspace)).

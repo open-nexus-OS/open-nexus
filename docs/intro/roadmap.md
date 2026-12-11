@@ -2,7 +2,7 @@
 sidebar_position: 2
 title: "Roadmap 2026 — RISC-V Operating System Milestones"
 sidebar_label: "Roadmap"
-description: "What the Open Nexus RISC-V operating system runs today in QEMU, what lands next in 2026, and how the path to real RISC-V hardware is sequenced."
+description: "What the Open Nexus RISC-V operating system runs today on a real board and in QEMU, what lands next, and the road to a web browser."
 sidebar_custom_props:
   icon: flag
   color: "#ff9f0a"
@@ -12,51 +12,60 @@ sidebar_custom_props:
 
 We're not stacking features. We're building the layers of a foundation, in order.
 Each milestone is usable on its own, and each release is testable — host-first,
-then proven in QEMU. The early layers below aren't promises; they already boot.
+then proven in QEMU and on the board. The early layers below aren't promises; they already boot.
 
 ---
 
 ## Where we are now
 
-It all runs in QEMU — emulated RISC-V, not yet a board on your desk. That's the
-honest scope. But it's real code you can clone and boot, not a slide deck.
+Open Nexus OS boots on a real RISC-V board and in QEMU. It is early-stage, not yet a
+daily driver — but it is real code you can clone, boot and flash, and every commit is
+tested on the board.
 
 **Kernel & core services.**
-The NEURON microkernel boots with capability-based IPC, process isolation, W^X
-memory, and a 14-syscall surface — deny-by-default, enforced. On top run the core
-services: service manager, policy engine, bundle manager, virtual filesystem,
-keystore, logging. See [the architecture](/docs/category/architecture).
+The NEURON microkernel boots with capability-based IPC, process isolation and W^X
+memory, deny-by-default and enforced. It runs on every core the device tree names,
+without a big kernel lock; an idle core sleeps until its next event, and the threads
+of a process share one capability table. On top run the core services: service
+manager, policy engine, bundle manager, virtual filesystem, keystore, logging. See
+[the architecture](/docs/category/architecture).
 
-**A UI on the GPU.**
-A full input-to-output loop driven by real interrupts — a kernel IRQ timer, and a GPU
-command ring buffer with IRQ-driven completion. Input comes back as motion with a
-fast path for the cursor; rendering runs on the GPU over virtio-gpu, accelerated with
-virgl, with opacity, blur, and shadow. Windows are real applications.
-See [We Made the Screen Light Up](/blog/we-made-the-screen-light-up).
+**Real hardware.**
+A RISC-V single-board computer boots it from eMMC on all eight cores, drives HDMI at
+1920×1080@60 and takes a USB keyboard and mouse through the system's own drivers.
+See [The Documentation I Wish I Had](/blog/the-documentation-i-wish-i-had).
+
+**A desktop that keeps up.**
+The compositor draws frosted glass, shadows and animations on the board's own GPU
+through our own driver, at nearly 60 Hz in normal use. The shell, the launcher, the
+greeter, Settings, the file manager, Images and Chat are apps written in NeX, our own
+interface language. See [We Taught It to Speak](/blog/we-taught-it-to-speak) and
+[From "It Runs" to Running](/blog/from-it-runs-to-running).
+
+**Memory, networking and the device bus.**
+A hidden app is frozen, and under pressure its memory is swapped out, sealed with a
+per-boot key. The network driver is its own process, sockets are shared rings, and
+idle services don't wake at all. Two machines find each other and talk over QUIC —
+so far on two QEMU machines.
 
 ---
 
 ## What's next
 
-The screen is on. Next comes a real way into the system, then the parts that make it
-a joy — first to build on, then to live in.
+The desktop runs. Next, it goes out on the web.
 
-**Login & session.**
-A real entry point — authenticated sessions built on the identity and keystore
-services.
+**Networking on the board.**
+The board's Ethernet as a network device, with a real address lease and name
+resolution in the stack, and a network page in Settings. Wi-Fi follows.
 
-**Shell infrastructure & design primitives.**
-The foundation a desktop is assembled from: the core surfaces, components, and layout
-contracts the shell and apps will share.
+**TLS and time.**
+Encrypted connections on the device, with entropy from the SoC's own random number
+generator, and a clock that sets itself from the internet, with the board's real-time
+clock as a second source.
 
-**The Nexus DSL.**
-Our own language for describing interfaces and how they bind to the services beneath
-them — declarative, testable, and the piece that makes Open Nexus *fun to build on*.
-
-**A new shell, written in the DSL.**
-Not hand-wired this time — assembled from the primitives and expressed in our own
-language. A shell and launcher that feel like home. The piece that makes Open Nexus
-*fun to use*.
+**A web browser.**
+A web engine on Open Nexus OS, with every untrusted input — pages, scripts, pictures
+— isolated the way the Images app already isolates its decoders.
 
 ---
 

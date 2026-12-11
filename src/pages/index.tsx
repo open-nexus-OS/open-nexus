@@ -138,9 +138,9 @@ const RUNS_TODAY = [
   {
     title: 'A capability microkernel',
     body: `NEURON boots with capability-based IPC, process isolation and W^X memory,
-      over a 14-syscall baseline ABI. Capabilities are task-local, rights are derived
-      by intersection and can never escalate, and anything without an explicit grant
-      is rejected at the syscall boundary.`,
+      on every core the device tree names, without a big kernel lock. Capabilities
+      are task-local, rights are derived by intersection and can never escalate, and
+      anything without an explicit grant is rejected at the syscall boundary.`,
   },
   {
     title: 'Core services, as separate processes',
@@ -149,16 +149,22 @@ const RUNS_TODAY = [
       moves handles and memory between them without ever parsing a message.`,
   },
   {
+    title: 'A real RISC-V board',
+    body: `An eight-core RISC-V single-board computer boots it from eMMC, drives HDMI at
+      1920×1080@60 and takes a USB keyboard and mouse through our own drivers. Every
+      commit is tested on it, in a stress run with sixty windows.`,
+  },
+  {
     title: 'A desktop on the GPU',
-    body: `Rendering runs over virtio-gpu, accelerated with virgl, with opacity, blur
-      and shadow, driven by a full input-to-output loop on real interrupts. Dragging a
-      window is a transform, not a redraw.`,
+    body: `The compositor draws frosted glass, shadows and animations on the board's own
+      GPU through our own driver, and over virtio-gpu and virgl in QEMU. It redraws only
+      what changed, and dragging a window is a transform, not a redraw.`,
   },
   {
     title: 'Applications that are programs',
-    body: `The shell, the launcher, the greeter, Settings, the file manager and the
-      on-screen keyboard are each written in NeX — our own interface language — then
-      compiled and run as separate processes.`,
+    body: `The shell, the launcher, the greeter, Settings, the file manager, Images,
+      Chat and the on-screen keyboard are each written in NeX — our own interface
+      language — then compiled and run as separate processes.`,
   },
   {
     title: 'Text input across scripts',
@@ -174,8 +180,8 @@ function RunsTodaySection(): ReactNode {
       <div className={styles.sectionHeader}>
         <h2 className={styles.sectionTitle}>What runs today.</h2>
         <p className={styles.sectionSubtitle}>
-          All of it boots — in QEMU, on emulated RISC-V, not yet on a board on your
-          desk. That is the honest scope, and it is real code you can clone and run.
+          All of it boots on a real RISC-V board and in QEMU. It is early-stage, not
+          yet a daily driver — but it is real code you can clone, run and flash.
         </p>
       </div>
       <div className={styles.proseContainer}>
@@ -254,8 +260,8 @@ function ExploreSection(): ReactNode {
         <Link className={styles.exploreCard} to="/capability-microkernel">
           <span className={styles.exploreTitle}>The microkernel</span>
           <span className={styles.exploreBody}>
-            Capabilities, the 14-syscall baseline, Sv39 and W^X, and the messages the
-            kernel never reads.
+            Capabilities, a kernel without a big lock, Sv39 and W^X, and the messages
+            the kernel never reads.
           </span>
         </Link>
         <Link className={styles.exploreCard} to="/risc-v-desktop">
@@ -268,7 +274,7 @@ function ExploreSection(): ReactNode {
         <Link className={styles.exploreCard} to="/docs/contributing/development/setup">
           <span className={styles.exploreTitle}>Build it yourself</span>
           <span className={styles.exploreBody}>
-            Clone it, build it, and boot the whole system in QEMU.
+            Clone it, build it, and boot the whole system in QEMU or on the board.
           </span>
         </Link>
       </div>

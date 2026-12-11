@@ -15,8 +15,9 @@ do you know?* Open Nexus is built so the answer is reproducible, not rhetorical 
 same checks run on a laptop and in CI, and every run leaves evidence behind.
 
 The discipline is **host-first, QEMU-last**: catch structural problems on a normal
-machine where feedback is instant, then prove real behavior on emulated RISC-V where
-it counts.
+machine where feedback is instant, then prove real behavior on emulated RISC-V — and
+finally on a real RISC-V board, where every commit runs a stress cycle with sixty
+windows before it lands.
 
 ## Two ways to run it
 

@@ -19,8 +19,8 @@ This page is the mental model. The pages after it go one layer deeper each.
 ## Three tiers
 
 The system is **host-first, QEMU-last**: logic is written and tested on a normal
-machine, then validated on real RISC-V in emulation. That shapes everything into
-three tiers.
+machine, then validated on RISC-V in emulation — and every commit also passes a
+board cycle on real RISC-V hardware. That shapes everything into three tiers.
 
 **1. The kernel — [`source/kernel/neuron/`](/docs/architecture/neuron-kernel)**
 A minimal RISC-V runtime: scheduling, virtual memory, IPC, and capabilities.

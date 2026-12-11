@@ -1,6 +1,6 @@
 ---
 title: "NEURON — A Capability-Based RISC-V Microkernel in Rust"
-description: "NEURON is a capability-based RISC-V microkernel in Rust: a 14-syscall ABI, deny-by-default capabilities, Sv39 with W^X, and a control/data-plane split."
+description: "NEURON is a capability-based RISC-V microkernel in Rust: deny-by-default capabilities, no big kernel lock, Sv39 with W^X, and a control/data-plane split."
 keywords:
   - RISC-V microkernel
   - Rust microkernel
@@ -42,18 +42,19 @@ In NEURON that shape is concrete:
   always knows who is really calling. Identity comes from the kernel, never from the
   payload.
 
-## A 14-syscall baseline
+## A small syscall surface
 
-The core ABI is deliberately tiny. The minimal (`os-lite`) syscall set is fourteen
-calls:
+The core ABI started deliberately tiny. The original minimal (`os-lite`) set was
+fourteen calls:
 
 ```text
 yield   nsec    send    recv    map     vmo_create   vmo_write
 spawn   cap_transfer    as_create    as_map    exit    wait    exec
 ```
 
-Later work adds IPC variants, endpoint creation, MMIO mapping and capability
-queries on top of this — the fourteen are the baseline, not a permanent ceiling. The
+Later work added IPC variants, endpoint creation, MMIO mapping, capability queries,
+threads with a wait on a word, and memory pressure and swap — each with its own
+number, and numbers are never reused. The
 point is not the number. It is that a surface this narrow is one you can actually
 audit.
 
@@ -67,8 +68,11 @@ identity mappings with guarded stack pages.
 Every user mapping rejects combined write-and-execute permission. W^X is enforced,
 not advised.
 
-Scheduling is round-robin across four priority buckets — `Idle`, `Normal`,
-`Interactive` and `PerfBurst` — with cooperative yield in the idle loop.
+Scheduling runs per core, without a big kernel lock: each core has its own run
+queues, a woken thread runs where it can run soonest, and an idle core sleeps until
+its next deadline or event instead of ticking. QoS classes are weights; a guarantee
+is a time right that is handed down explicitly. Every kernel lock has a class and a
+measured budget, checked on the board at every boot.
 
 ## Messages the kernel does not read
 
@@ -114,9 +118,10 @@ architecture, the userspace device-service substrate and the contract-governed
 development workflow. They are listed under
 [research and papers](/docs/architecture/research-and-papers).
 
-Benchmarks are QEMU-emulated, and we say so. When a measurement turned out to be an
-artifact of how the emulator schedules translated code rather than a property of the
-kernel, we
+Benchmarks run in QEMU and on a real RISC-V board, and we say which is which. Every
+commit passes a board cycle, and its measurements are kept in the repository. When a
+measurement turned out to be an artifact of how the emulator schedules translated
+code rather than a property of the kernel, we
 [wrote that up too](/blog/we-taught-it-to-speak).
 
 ## Read further
