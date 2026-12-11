@@ -8,6 +8,8 @@ tags: [update, performance, kernel, hardware, rust]
 image: /img/202612_running/desktop-20261211.png
 ---
 
+import VideoEmbed from '@site/src/components/VideoEmbed';
+
 In October, I ended the GPU part of my last post with three words:
 
 > But it runs.
@@ -64,9 +66,15 @@ Other days, nothing moved for a week, and the reason was always the same: somewh
 - A menu animation cost 37–42 ms a frame. Now it's 8–15 ms.
 - The calculator's first frame took 57.9 ms. Now it's 22.1 ms.
 
-Today, in normal use on the board, the desktop keeps up with the monitor. <!-- TODO: one measured number from a normal session (no stress), e.g. frames dropped of 32 or frame p99 --> But my board cycle is not normal use: it is a stress test that opens sixty-odd windows, one after another, on that same small board. Even there, **87 % of all frames** still land on their 16.7 ms slot, and **207 of 223** input measurements stay within the 50 ms tap budget, typically around 33 ms. That's what I mean by "nearly 60 Hz": not a benchmark, but the desktop as I use it, plus a lot of abuse.
+Today, in normal use on the board, the desktop keeps up with the monitor. But my board cycle is not normal use: it is a stress test that opens sixty-odd windows, one after another, on that same small board. Even there, **87 % of all frames** still land on their 16.7 ms slot, and **207 of 223** input measurements stay within the 50 ms tap budget, typically around 33 ms. That's what I mean by "nearly 60 Hz": not a benchmark, but the desktop as I use it, plus a lot of abuse.
 
-<!-- TODO: optional short video of the glass desktop on the board, like the October Short -->
+<VideoEmbed
+  id="PVQbT00ZOfE"
+  title="Open Nexus OS: the glass desktop running smoothly on a small RISC-V board"
+  vertical
+/>
+
+[Watch on YouTube](https://www.youtube.com/shorts/PVQbT00ZOfE)
 
 ## The art of doing nothing
 
@@ -152,8 +160,6 @@ To be honest about the scope: those two machines are still two emulators connect
 ![The Open Nexus desktop on December 11, 2026: the app launcher open over the Settings app and the calculator, with frosted glass, soft shadows and the dock](/img/202612_running/desktop-20261211.png)
 
 *The desktop as of today, captured in QEMU, where screenshots are easy. The same image runs on the board. Some status icons, like the battery, are still placeholders: the board has no battery.*
-
-<!-- TODO: photo of the Images app on the board, ideally with several instances side by side -->
 
 ## Where to find it in the code
 
