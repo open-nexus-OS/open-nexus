@@ -171,13 +171,21 @@ If you want to check any of this:
 - **The image codecs:** [`userspace/picture-decode/`](https://github.com/open-nexus-OS/open-nexus-OS/tree/main/userspace/picture-decode), including the fuzz program in `examples/`.
 - **The network without polling:** RFC-0125 and ADR-0106; the device bus on two machines in RFC-0128 and ADR-0107.
 
+## The long run
+
+Next is the browser. But this post has been about hardware the whole way through, so it's a good place to say where all of it is going.
+
+The long-term goal is our own chips: consumer devices — desktops, phones, IoT devices — on RISC-V silicon of our own, with our own GPU and an AI component, designed together with the operating system that runs on them.
+
+That is far away, and I know it. But it's the reason I work the way I do. Every measurement on a chip someone else designed is a note on what our own should do: the frame that costs 60 ms through the vendor's stack, the reset bit with inverted polarity, the GPU that needs a fixed cost before it draws a single pixel. The K1 is where I learn what a chip has to give an operating system, and what the operating system has to ask of it.
+
 ## Where it stands
 
 Open Nexus OS runs on a small RISC-V board with a desktop that keeps up with the monitor in normal use: glass, shadows and animations at nearly 60 Hz, and still mostly on time with sixty windows open. The kernel uses all eight cores without a big lock. Hidden apps are frozen and their memory is sealed when it leaves RAM. Pictures are decoded by my own code, in a process that can't do any harm. And the network waits instead of polling.
 
 It runs. Now it's running.
 
-Next, it learns to browse.
+Next, it learns to browse. And one day, it runs on a chip of its own.
 
 [Join the discussion on Discord](https://discord.gg/3sTZvH4PEq)  
 [Contribute to the codebase](/docs/contributing)
